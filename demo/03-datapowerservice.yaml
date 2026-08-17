@@ -1,0 +1,48 @@
+apiVersion: datapower.ibm.com/v1beta3
+kind: DataPowerService
+metadata:
+  name: datapower-demo
+  namespace: datapower
+  labels:
+    backup.datapower.ibm.com/component: datapowerservice
+spec:
+  # --- Version ---
+  # Matches the channel version map expected by the operator webhook
+  version: 11.0-sc2
+
+  # --- Replica count ---
+  # 3 replicas demonstrates high availability — each pod gets a stable identity
+  # (datapower-demo-0, datapower-demo-1, datapower-demo-2)
+  replicas: 1
+
+  # --- License ---
+  # Accept the IBM DataPower license for nonproduction use
+  license:
+    accept: true
+    license: L-MBWD-G64ATA
+    use: nonproduction
+
+  # --- Admin user ---
+  # References the Secret created in 01-secret.yaml
+  users:
+    - name: admin
+      accessLevel: privileged
+      passwordSecret: datapower-admin-credentials
+
+  # --- Resource limits ---
+  resources:
+    requests:
+      cpu: 500m
+      memory: 2Gi
+    limits:
+      cpu: 2
+      memory: 4Gi
+
+  # --- Domains ---
+  # The 'default' domain is always present.
+  # Additional domains can be declared here and backed by ConfigMaps.
+  domains:
+    - name: default
+      dpApp:
+        config:
+          - datapower-gateway-config   # references the ConfigMap in 02-configmap.yaml

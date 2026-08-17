@@ -1,0 +1,12 @@
+kind: ClusterRole
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: datapower-operator-vpa-recommender
+rules:
+- apiGroups:
+  - datapower.ibm.com
+  resources:
+  - datapowerservices/scale
+  verbs:
+  - get
+  - watch

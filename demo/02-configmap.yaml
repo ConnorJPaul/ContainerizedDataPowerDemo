@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: datapower-gateway-config
+  namespace: datapower
+data:
+  # This ConfigMap holds DataPower configuration that is mounted into the pod.
+  # In a real deployment, you would place domain config files here.
+  # DataPower reads these at startup from /opt/ibm/datapower/dropin/config/
+  startup.cfg: |
+    top; configure terminal;
+
+    web-mgmt
+      admin-state enabled
+      local-address 0.0.0.0
+      local-port 9090
+      save-config-overwrite
+    exit
+
+    logging target console-log
+      type console
+      format text
+      event mgmt info
+    exit
